@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>اختبار ستيب تجريبي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card-bg: #ffffff;
+      --primary: #0f766e;
+      --primary-light: #d1fae5;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --radius-lg: 16px;
+      --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #e0f2fe 0, #f4f6fb 45%, #f4f6fb 100%);
+      color: var(--text-main);
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
+    }
+
+    header {
+      background: var(--card-bg);
+      padding: 20px 20px 14px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 24px;
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header h1 span.icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .top-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .stats-row span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+    }
+
+    .timer {
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fefce8;
+      border: 1px solid #facc15;
+      color: #854d0e;
+    }
+
+    .actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease,
+        background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+      box-shadow: none;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.35);
+    }
+
+    .btn-outline {
+      background: #f9fafb;
+      color: var(--text-main);
+      border: 1px solid #e5e7eb;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    main {
+      margin-top: 18px;
+    }
+
+    .section-title {
+      margin: 18px 0 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    .section-title span.tag {
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      color: var(--text-muted);
+      background: #f9fafb;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .question-number {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .question-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .question-extra {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .options {
+      margin-top: 6px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .option {
+      position: relative;
+    }
+
+    .option-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease,
+        box-shadow 0.12s ease, transform 0.05s ease;
+    }
+
+    .option-label:hover {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    .option-label:active {
+      transform: scale(0.99);
+    }
+
+    .option-letter {
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d1d5db;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #ffffff;
+      margin-top: 1px;
+    }
+
+    .option-text {
+      flex: 1;
+    }
+
+    /* قبل التصحيح */
+    .option-input:checked + .option-label {
+      border-color: var(--primary);
+      background: #ecfeff;
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.5);
+    }
+
+    /* بعد التصحيح */
+    .option-label.correct {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: #064e3b;
+    }
+
+    .option-label.correct .option-letter {
+      border-color: transparent;
+      background: #0f766e;
+      color: #ecfeff;
+    }
+
+    .option-label.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #7f1d1d;
+    }
+
+    .option-label.incorrect .option-letter {
+      border-color: transparent;
+      background: var(--danger);
+      color: #fee2e2;
+    }
+
+    .result-bar {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+
+    .result-main {
+      font-weight: 600;
+      color: #0f766e;
+    }
+
+    .result-detail {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      background: rgba(16, 185, 129, 0.05);
+      font-size: 0.8rem;
+      color: #065f46;
+      gap: 4px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #10b981;
+    }
+
+    .explanation {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .explanation strong {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 16px 14px 12px;
+      }
+      .question-card {
+        padding: 12px 12px 10px;
+      }
+      .top-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>
+        <span class="icon">📘</span>
+        اختبار ستيب تجريبي – ساعة واحدة
+      </h1>
+      <p>
+        مدّة الاختبار 60 دقيقة. أجب عن الأسئلة، ثم صحّح الاختبار أو اترك
+        المؤقّت يخلص ويصحّح تلقائيًا.
+      </p>
+
+      <div class="top-row">
+        <div class="stats-row">
+          <span>عدد الأسئلة: <strong id="total-questions">0</strong></span>
+          <span>نوع الأسئلة: اختيار من متعدد</span>
+        </div>
+        <div class="timer" id="timer">
+          الوقت المتبقي: 60:00
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="submit-btn">تصحيح الاختبار</button>
+        <button class="btn-outline" id="reset-btn">إعادة ضبط الاختبار</button>
+        <button class="btn-ghost" id="show-answers-btn">
+          إظهار الإجابات النموذجية والشرح
+        </button>
+      </div>
+    </header>
+
+    <main id="questions-container"></main>
+
+    <div id="result-container"></div>
+  </div>
+
+  <script>
+    // مدة الاختبار: ساعة (ثواني)
+    const EXAM_DURATION = 60 * 60;
+
+    // الأسئلة الأساسية (قواعد/قراءة/MQ) – بنكررها لين نوصل 150 سؤال
+    const baseQuestions = [
+      {
+        section: "فهم المقروء (Reading)",
+        text:
+          "Many people believe that working from home increases productivity. Employees avoid long commutes, enjoy a quieter environment, and have more control over their schedules. However, some companies argue that remote work reduces teamwork and limits creativity that naturally happens in the office.",
+        extra: "What is the main idea of the paragraph?",
+        options: {
+          A: "How companies save money by remote work",
+          B: "Advantages and disadvantages of working from home",
+          C: "Reasons why offices are better",
+          D: "Why employees dislike commuting",
+        },
+        correct: "B",
+        explanation: "النص يوازن بين إيجابيات وسلبيات العمل من المنزل."
+      },
+      {
+        section: "فهم المقروء (Reading)",
+        text:
+          "According to the previous paragraph about working from home, one benefit of remote work is:",
+        options: {
+          A: "more teamwork",
+          B: "fewer working hours",
+          C: "avoiding long commutes",
+          D: "better salaries",
+        },
+        correct: "C",
+        explanation: "مذكور في النص: Employees avoid long commutes."
+      },
+      {
+        section: "فهم المقروء (Reading)",
+        text:
+          "In the same paragraph, the word “productivity” is closest in meaning to:",
+        options: {
+          A: "creativity",
+          B: "output",
+          C: "attendance",
+          D: "flexibility",
+        },
+        correct: "B",
+        explanation: "Productivity تعني كمية الإنتاج أو العمل المنجز."
+      },
+      {
+        section: "فهم المقروء (Reading)",
+        text:
+          "The Sahara Desert is the largest hot desert in the world. Although the region is extremely dry, life still exists. Several animals have adapted to survive harsh temperatures, such as camels, foxes, and certain types of snakes.",
+        extra: "What is the passage mainly about?",
+        options: {
+          A: "Different deserts in the world",
+          B: "Life that exists in the Sahara",
+          C: "How people live in deserts",
+          D: "Weather changes in North Africa",
+        },
+        correct: "B",
+        explanation: "التركيز على وجود حياة في الصحراء عن طريق الحيوانات."
+      },
+      {
+        section: "مفردات (Vocabulary)",
+        text: "My friend bought a durable backpack. It will last for years.",
+        extra: "The word “durable” is closest in meaning to:",
+        options: {
+          A: "heavy",
+          B: "expensive",
+          C: "long-lasting",
+          D: "colorful",
+        },
+        correct: "C",
+        explanation: "Durable = طويل العمر وقوي."
+      },
+      {
+        section: "مفردات (Vocabulary)",
+        text: "The manager asked us to maintain the equipment.",
+        extra: "The word “maintain” here means:",
+        options: {
+          A: "clean",
+          B: "repair regularly",
+          C: "hide",
+          D: "replace",
+        },
+        correct: "B",
+        explanation: "Maintain = يصين ويحافظ عليه باستمرار."
+      },
+      {
+        section: "المقارنة (Comparison)",
+        text: "This phone is ______ than the old one.",
+        options: {
+          A: "more fast",
+          B: "fastest",
+          C: "as fast",
+          D: "faster",
+        },
+        correct: "D",
+        explanation: "صفة قصيرة → fast → faster than."
+      },
+      {
+        section: "المقارنة (Comparison)",
+        text: "She is the ______ student in the group.",
+        options: {
+          A: "more intelligent",
+          B: "most intelligent",
+          C: "intelligentest",
+          D: "as intelligent",
+        },
+        correct: "B",
+        explanation: "مع the نستخدم the most intelligent."
+      },
+      {
+        section: "Countable / Uncountable",
+        text: "We don’t have much ______ in the fridge.",
+        options: {
+          A: "apples",
+          B: "bottles",
+          C: "water",
+          D: "sandwiches",
+        },
+        correct: "C",
+        explanation: "much + اسم غير معدود → water."
+      },
+      {
+        section: "Countable / Uncountable",
+        text: "I bought three ______ for the trip.",
+        options: {
+          A: "information",
+          B: "breads",
+          C: "pieces of luggage",
+          D: "bags",
+        },
+        correct: "D",
+        explanation: "هنا المعنى الأوضح: ثلاث شنط → bags."
+      },
+      {
+        section: "Pronouns",
+        text: "The teachers met the parents, and all of ______ were satisfied.",
+        options: {
+          A: "they",
+          B: "them",
+          C: "their",
+          D: "theirs",
+        },
+        correct: "B",
+        explanation: "بعد of نستخدم ضمير مفعول: all of them."
+      },
+      {
+        section: "Pronouns",
+        text: "Sara lost her keys, so she borrowed mine. The keys are ______.",
+        options: {
+          A: "her",
+          B: "hers",
+          C: "she",
+          D: "mine",
+        },
+        correct: "D",
+        explanation: "The keys are mine."
+      },
+      {
+        section: "Tenses – Present Simple",
+        text: "He usually ______ lunch at 1 pm.",
+        options: {
+          A: "eat",
+          B: "eats",
+          C: "ate",
+          D: "is eating",
+        },
+        correct: "B",
+        explanation: "مضارع بسيط مع he → eats."
+      },
+      {
+        section: "Tenses – Present Perfect",
+        text: "I ______ the movie before, so I didn’t watch it again.",
+        options: {
+          A: "saw",
+          B: "have seen",
+          C: "see",
+          D: "am seeing",
+        },
+        correct: "B",
+        explanation: "تجربة سابقة مع before → have seen."
+      },
+      {
+        section: "Tenses – Past Continuous",
+        text: "While we ______ dinner, the lights went out.",
+        options: {
+          A: "had",
+          B: "were having",
+          C: "have",
+          D: "have had",
+        },
+        correct: "B",
+        explanation: "While + past continuous → were having."
+      },
+      {
+        section: "Future Simple",
+        text: "They ______ travel next summer.",
+        options: {
+          A: "are going",
+          B: "will",
+          C: "will be",
+          D: "going to",
+        },
+        correct: "B",
+        explanation: "الصيغة الكاملة: They will travel (الفعل محذوف اختصارًا)."
+      },
+      {
+        section: "Passive Voice",
+        text: "The reports ______ every Monday.",
+        options: {
+          A: "is written",
+          B: "are written",
+          C: "were wrote",
+          D: "writing",
+        },
+        correct: "B",
+        explanation: "جمع + مضارع بسيط مبني للمجهول → are written."
+      },
+      {
+        section: "Conjunctions",
+        text: "We stayed home ______ it was raining heavily.",
+        options: {
+          A: "and",
+          B: "because",
+          C: "but",
+          D: "so",
+        },
+        correct: "B",
+        explanation: "because يربط السبب."
+      },
+      {
+        section: "If Clause – Type 1",
+        text: "If he studies well, he ______ the exam.",
+        options: {
+          A: "passed",
+          B: "passing",
+          C: "will pass",
+          D: "passes",
+        },
+        correct: "C",
+        explanation: "If + present simple, will + base → will pass."
+      },
+      {
+        section: "If Clause – Type 2",
+        text: "If I ______ more free time, I would learn Spanish.",
+        options: {
+          A: "have",
+          B: "had",
+          C: "will have",
+          D: "having",
+        },
+        correct: "B",
+        explanation: "النوع الثاني: If + past simple → If I had..."
+      }
+    ];
+
+    // نبني مجموعة فيها 150 سؤال عن طريق تكرار الأساسيات
+    function buildQuestionSet(targetCount = 150) {
+      const result = [];
+      while (result.length < targetCount) {
+        for (const base of baseQuestions) {
+          if (result.length >= targetCount) break;
+          const clone = { ...base };
+          clone.id = result.length + 1;
+          result.push(clone);
+        }
+      }
+      return result;
+    }
+
+    const questions = buildQuestionSet(150);
+
+    const container = document.getElementById("questions-container");
+    const resultContainer = document.getElementById("result-container");
+    const totalQuestionsSpan = document.getElementById("total-questions");
+    const submitBtn = document.getElementById("submit-btn");
+    const resetBtn = document.getElementById("reset-btn");
+    const showAnswersBtn = document.getElementById("show-answers-btn");
+    const timerElement = document.getElementById("timer");
+
+    totalQuestionsSpan.textContent = questions.length;
+
+    let remainingSeconds = EXAM_DURATION;
+    let timerInterval = null;
+    let timerStarted = false;
+
+    function formatTime(seconds) {
+      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const s = String(seconds % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {
+      timerElement.textContent = `الوقت المتبقي: ${formatTime(
+        remainingSeconds
+      )}`;
+    }
+
+    function startTimer() {
+      if (timerStarted) return;
+      timerStarted = true;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          updateTimerDisplay();
+          clearInterval(timerInterval);
+          timerInterval = null;
+          // نهاية الوقت – تصحيح تلقائي وتعطيل الأسئلة
+          gradeQuiz(false);
+          disableQuiz();
+          alert("انتهى الوقت، تم تصحيح الاختبار تلقائيًا.");
+          return;
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function resetTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      remainingSeconds = EXAM_DURATION;
+      timerInterval = null;
+      timerStarted = false;
+      updateTimerDisplay();
+    }
+
+    function disableQuiz() {
+      document
+        .querySelectorAll('input[type="radio"]')
+        .forEach((input) => (input.disabled = true));
+      submitBtn.disabled = true;
+      showAnswersBtn.disabled = true;
+    }
+
+    function enableQuiz() {
+      document
+        .querySelectorAll('input[type="radio"]')
+        .forEach((input) => (input.disabled = false));
+      submitBtn.disabled = false;
+      showAnswersBtn.disabled = false;
+    }
+
+    // تجميع حسب القسم
+    function groupBySection(items) {
+      const map = new Map();
+      items.forEach((q) => {
+        if (!map.has(q.section)) map.set(q.section, []);
+        map.get(q.section).push(q);
+      });
+      return map;
+    }
+
+    function renderQuestions() {
+      const grouped = groupBySection(questions);
+      container.innerHTML = "";
+
+      grouped.forEach((qs, sectionName) => {
+        const sectionTitle = document.createElement("div");
+        sectionTitle.className = "section-title";
+        sectionTitle.innerHTML = `
+          <span>${sectionName}</span>
+          <span class="tag">عدد الأسئلة في هذا القسم: ${qs.length}</span>
+        `;
+        container.appendChild(sectionTitle);
+
+        qs.forEach((q) => {
+          const card = document.createElement("article");
+          card.className = "question-card";
+          card.setAttribute("data-question-id", q.id);
+
+          const optionsHtml = Object.entries(q.options)
+            .map(
+              ([letter, text]) => `
+            <div class="option">
+              <input
+                class="option-input"
+                type="radio"
+                name="q${q.id}"
+                id="q${q.id}-${letter}"
+                value="${letter}"
+              />
+              <label
+                class="option-label"
+                for="q${q.id}-${letter}"
+                data-question="${q.id}"
+                data-option="${letter}"
+              >
+                <span class="option-letter">${letter}</span>
+                <span class="option-text">${text}</span>
+              </label>
+            </div>
+          `
+            )
+            .join("");
+
+          card.innerHTML = `
+            <div class="question-header">
+              <div class="question-number">س${q.id}</div>
+              <div class="question-text">
+                ${q.text}
+                ${
+                  q.extra
+                    ? `<div class="question-extra">${q.extra}</div>`
+                    : ""
+                }
+              </div>
+            </div>
+            <div class="options">
+              ${optionsHtml}
+            </div>
+            <div class="explanation" id="exp-${q.id}" style="display:none;">
+              <strong>الشرح:</strong> ${q.explanation}
+            </div>
+          `;
+
+          container.appendChild(card);
+        });
+      });
+
+      // تشغيل المؤقّت عند أول تفاعل مع أي سؤال
+      container.addEventListener("change", () => {
+        startTimer();
+      }, { once: true });
+    }
+
+    function clearClasses() {
+      document.querySelectorAll(".option-label").forEach((label) => {
+        label.classList.remove("correct", "incorrect");
+      });
+    }
+
+    function gradeQuiz(showExplanations = false) {
+      clearClasses();
+      let correctCount = 0;
+      let unanswered = 0;
+
+      questions.forEach((q, index) => {
+        const selected = document.querySelector(
+          `input[name="q${q.id}"]:checked`
+        );
+        const correctLetter = q.correct;
+
+        const correctLabel = document.querySelector(
+          `label[data-question="${q.id}"][data-option="${correctLetter}"]`
+        );
+
+        if (!selected) {
+          unanswered++;
+          if (correctLabel) correctLabel.classList.add("correct");
+        } else {
+          const selectedLetter = selected.value;
+          const selectedLabel = document.querySelector(
+            `label[data-question="${q.id}"][data-option="${selectedLetter}"]`
+          );
+
+          if (selectedLetter === correctLetter) {
+            correctCount++;
+            if (selectedLabel) selectedLabel.classList.add("correct");
+          } else {
+            if (selectedLabel) selectedLabel.classList.add("incorrect");
+            if (correctLabel) correctLabel.classList.add("correct");
+          }
+        }
+
+        const exp = document.getElementById(`exp-${q.id}`);
+        if (exp) {
+          exp.style.display = showExplanations ? "block" : "none";
+        }
+      });
+
+      const total = questions.length;
+      const percentage = Math.round((correctCount / total) * 100);
+
+      // نقدر نعتبرها درجة من 100 نفس مقياس ستيب تقريبا
+      const stepScore = percentage; // تقدر تغيّر المعادلة لو حاب مقياس مختلف
+
+      let level;
+      if (percentage >= 85) level = "ممتاز – جاهز لدرجة عالية في ستيب 👌";
+      else if (percentage >= 70) level = "جيد جدًا – تحتاج فقط مراجعة بسيطة.";
+      else if (percentage >= 50) level = "متوسط – ركّز على القواعد والقراءة أكثر.";
+      else level = "ضعيف – احتج مزيد تدريب قبل الاختبار الحقيقي.";
+
+      resultContainer.innerHTML = `
+        <div class="result-bar">
+          <div>
+            <div class="result-main">
+              نتيجتك في هذا النموذج: ${correctCount} / ${total} (${percentage}%)
+            </div>
+            <div class="result-detail">
+              درجة تقريبية على مقياس 100: <strong>${stepScore}</strong>  
+              | أسئلة بدون إجابة: ${unanswered}  
+              | ${level}
+            </div>
+          </div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            تدريب ستيب ذاتي – 150 سؤال
+          </div>
+        </div>
+      `;
+    }
+
+    function resetQuiz() {
+      document
+        .querySelectorAll('input[type="radio"]')
+        .forEach((input) => {
+          input.checked = false;
+          input.disabled = false;
+        });
+      clearClasses();
+      resultContainer.innerHTML = "";
+      document
+        .querySelectorAll(".explanation")
+        .forEach((exp) => (exp.style.display = "none"));
+      enableQuiz();
+      resetTimer();
+    }
+
+    function showModelAnswers() {
+      gradeQuiz(true);
+    }
+
+    submitBtn.addEventListener("click", () => {
+      startTimer();
+      gradeQuiz(false);
+    });
+
+    resetBtn.addEventListener("click", resetQuiz);
+    showAnswersBtn.addEventListener("click", () => {
+      startTimer();
+      showModelAnswers();
+    });
+
+    // بداية
+    renderQuestions();
+    updateTimerDisplay();
+  </script>
+</body>
+</html>
